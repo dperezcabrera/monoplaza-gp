@@ -1,0 +1,71 @@
+<!doctype html>
+<html lang="es">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover" />
+    <meta name="theme-color" content="#111817" />
+    <meta name="description" content="Monoplaza GP: carreras de monoplazas en el navegador." />
+    <link rel="icon" href="./assets/favicon-y6GHWW_P.svg" type="image/svg+xml" />
+    <title>Monoplaza GP</title>
+    <style>
+      /* Loading cover, inline so it shows before the game's script and stylesheet arrive (as driver's). */
+      html,body{margin:0;background:#111817}
+      .cover{position:fixed;inset:0;z-index:1000;display:flex;align-items:flex-end;background:#111817;color:#f7f5e9;font-family:'Barlow',Arial,sans-serif;transition:opacity .6s ease}
+      .cover-image{position:absolute;inset:0;width:100%;height:100%;object-fit:cover}
+      .cover::after{content:'';position:absolute;inset:0;background:linear-gradient(0deg,#0b1312f2 0%,#0b1312c7 32%,#0b131240 62%,#0b131226 100%)}
+      .cover-content{position:relative;z-index:1;width:min(560px,100%);padding:0 7% 9vh;box-sizing:content-box}
+      .cover-eyebrow{margin:0 0 12px;font-size:12px;font-weight:600;letter-spacing:3px;color:#d6f16d}
+      .cover-title{margin:0 0 32px;font-family:'Barlow Condensed','Arial Narrow',Impact,sans-serif;font-size:clamp(52px,8vw,104px);line-height:.88;font-weight:700;letter-spacing:1px}
+      .cover .load-status{width:min(420px,100%);min-height:56px;font-size:13px;color:#d7dccf}
+      .cover .load-track{height:3px;background:#ffffff2e;margin-bottom:10px}
+      .cover .load-track span{display:block;height:100%;width:3%;background:#d6f16d;transition:width .2s}
+      .cover-credits{margin:14px 0 0;font-size:11px;color:#b9c0b3}.cover-credits a{color:inherit}
+      .cover.done{opacity:0;pointer-events:none}
+      @media(max-width:650px){.cover-content{padding:0 24px 12vh}}
+      @media(prefers-reduced-motion:reduce){.cover,.cover .load-track span{transition:none}}
+    </style>
+    <script data-goatcounter-settings='{"allow_frame":true}' data-goatcounter="https://dperezcabrera.goatcounter.com/count" async src="https://gc.zgo.at/count.js"></script>
+    <script type="module" crossorigin src="./assets/main-Bw9k0xa9.js"></script>
+    <link rel="modulepreload" crossorigin href="./assets/single-seater-CeuYtjYb.js">
+    <link rel="stylesheet" crossorigin href="./assets/main-88dP8G4Q.css">
+  </head>
+  <body>
+    <section id="cover" class="cover" aria-labelledby="cover-title">
+      <img class="cover-image" src="./assets/cover-riera-yw-n0UPx.webp" width="1280" height="720" alt="" fetchpriority="high" />
+      <div class="cover-content">
+        <p class="cover-eyebrow">PRUEBA TÉCNICA</p>
+        <h1 id="cover-title" class="cover-title">MONOPLAZA<br />GP</h1>
+        <div class="load-status" role="status"><div class="load-track"><span id="load-bar"></span></div><span id="load-label">Cargando el circuito…</span></div>
+        <p class="cover-credits">Mapas © <a href="https://www.openstreetmap.org/copyright" target="_blank" rel="noopener noreferrer">colaboradores de OpenStreetMap</a> (ODbL) · Catastro · IGN (CC BY 4.0) · Texturas Poly Haven (CC0)</p>
+      </div>
+    </section>
+    <canvas id="world"></canvas>
+    <div class="vignette"></div>
+    <div class="hud" id="hud" hidden>
+      <div class="objective">
+        <p class="session-phase" id="session-phase" hidden></p>
+        <p class="eyebrow"><span class="small-line"></span><span id="circuit-name"></span></p>
+        <h2 id="lap-label">Vuelta 1</h2>
+        <p id="lap-times">Última —  ·  Mejor —</p>
+        <p id="ghost-state" class="ghost-state">Fantasma: completa una vuelta</p>
+        <p id="car-state" class="car-state">Neumáticos 100 %  ·  Coche sin daños</p>
+      </div>
+      <p class="race-position" id="race-position" hidden></p>
+      <div class="lights" id="lights" hidden aria-hidden="true"><span></span><span></span><span></span><span></span><span></span></div>
+      <dl class="intervals" id="intervals" hidden aria-label="Diferencia con los coches de delante y de detrás"><div class="ahead"></div><div class="behind"></div></dl>
+      <ol class="tower" id="tower" hidden aria-label="Clasificación de la carrera"></ol>
+      <p class="wrong-way" id="wrong-way" role="alert" hidden>SENTIDO CONTRARIO</p>
+      <p class="pit-state" id="pit-state" role="status" hidden></p>
+      <p class="flag-state" id="flag-state" role="status" hidden></p>
+      <div class="timer"><span>TIEMPO DE VUELTA</span><strong id="lap-time">0:00.000</strong></div>
+      <div class="minimap-block">
+        <div class="minimap-button minimap-frame"><canvas id="minimap" role="img" aria-label="Mapa del circuito con la posición de los coches"></canvas></div>
+      </div>
+      <div class="speedometer">
+        <div class="gear"><span id="gear">1</span><span>MARCHA</span></div>
+        <div class="speed"><strong id="speed">0</strong><span>KM/H</span></div>
+      </div>
+      <div class="drive-tools"><button type="button" class="help-button" id="help" tabindex="-1">Ayuda</button><span class="map-credits">Mapas © <a href="https://www.openstreetmap.org/copyright" target="_blank" rel="noopener noreferrer">colaboradores de OpenStreetMap</a> (ODbL) · Catastro · IGN (CC BY 4.0) · Texturas Poly Haven (CC0)</span></div>
+    </div>
+  </body>
+</html>

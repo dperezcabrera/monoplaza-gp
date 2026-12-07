@@ -1,0 +1,11 @@
+{
+  "title": "Monoplaza GP",
+  "category": "Carreras",
+  "description": "Compite en monoplaza o entrena contra el fantasma de tu mejor vuelta.",
+  "cover": "https://dperezcabrera.github.io/games/assets/covers/monoplaza-gp.webp",
+  "tags": [
+    "Monoplazas",
+    "Contrarreloj"
+  ],
+  "author": "dperezcabrera"
+}
